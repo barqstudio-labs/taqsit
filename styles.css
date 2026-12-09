@@ -1,16 +1,16 @@
 :root{
-  --ink:#12211f;
-  --muted:#5b6b68;
+  --ink:#1b2224;
+  --muted:#5f6b6d;
   --bg:#f6f2ea;
   --card:#fffdf8;
-  --line:#e4dccc;
-  --brand:#0f3d3e;
-  --brand-2:#17696a;
-  --gold:#c8922f;
-  --gold-soft:#f0d9a8;
+  --line:#e6ded1;
+  --brand:#00576f;
+  --brand-2:#007590;
+  --gold:#a8761f;
+  --gold-soft:#f2dfb4;
   --danger:#a4321f;
   --radius:18px;
-  --shadow:0 1px 2px rgba(18,33,31,.06),0 8px 24px rgba(18,33,31,.06);
+  --shadow:0 1px 2px rgba(16,32,36,.06),0 8px 24px rgba(16,32,36,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -22,14 +22,14 @@ body{
 }
 h1,h2{margin:0; font-weight:700; letter-spacing:-.01em}
 .hero{
-  background:linear-gradient(160deg,var(--brand) 0%,#0b2f30 55%,#08272a 100%);
+  background:linear-gradient(160deg,#00576f 0%,#00495e 55%,#00394a 100%);
   color:#f7f3e8; padding:calc(20px + env(safe-area-inset-top,0px)) 20px 26px;
   border-bottom-left-radius:26px; border-bottom-right-radius:26px;
 }
 .brand{display:flex; align-items:center; gap:12px; max-width:640px; margin:0 auto}
-.brand-mark{border-radius:12px; background:#0b2f30; box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand-mark{border-radius:12px; background:#00394a; box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .brand h1{font-size:26px}
-.tag{margin:2px 0 0; color:#cfd8cf; font-size:13px}
+.tag{margin:2px 0 0; color:#d6e2e4; font-size:13px}
 main{max-width:640px; margin:0 auto; padding:16px 16px 0; display:grid; gap:14px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px}
 .card h2{font-size:16px; margin-bottom:12px; color:var(--brand)}
