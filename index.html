@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقسيط — خطة سداد واضحة</title>
+<meta name="description" content="حاسبة تقسيط عربية: احسب القسط الشهري وجدول السداد بالتواريخ، واعرف المتبقي بعد كل قسط. تعمل بدون إنترنت.">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand">
+    <img src="icon.svg" alt="" class="brand-mark" width="44" height="44">
+    <div>
+      <h1>تقسيط</h1>
+      <p class="tag">خطة سداد واضحة قبل ما تدفع</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>بيانات التقسيط</h2>
+    <div class="grid">
+      <label class="field">
+        <span>المبلغ الإجمالي</span>
+        <div class="money">
+          <input id="amount" inputmode="decimal" autocomplete="off" placeholder="١٢٠٠٠">
+          <span class="cur">ج.م</span>
+        </div>
+      </label>
+      <label class="field">
+        <span>المقدم (اختياري)</span>
+        <div class="money">
+          <input id="down" inputmode="decimal" autocomplete="off" placeholder="٠">
+          <span class="cur">ج.م</span>
+        </div>
+      </label>
+      <label class="field">
+        <span>عدد الشهور</span>
+        <input id="months" inputmode="numeric" autocomplete="off" placeholder="١٢">
+      </label>
+      <label class="field">
+        <span>تاريخ أول قسط</span>
+        <input id="first" inputmode="numeric" autocomplete="off" placeholder="٣١/١٢/٢٠٢٦">
+      </label>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="calc" class="btn primary" type="button">احسب الخطة</button>
+      <button id="reset" class="btn ghost" type="button">تفريغ</button>
+    </div>
+  </section>
+
+  <section id="result" class="card result" hidden>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">القسط الشهري</span>
+        <strong id="perMonth" class="stat-value"></strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">المبلغ المقسّط</span>
+        <strong id="financed" class="stat-value"></strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">آخر قسط</span>
+        <strong id="lastAmount" class="stat-value"></strong>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr><th>#</th><th>التاريخ</th><th>القسط</th><th>المتبقي</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button id="copy" class="btn" type="button">نسخ الجدول</button>
+      <button id="save" class="btn primary" type="button">حفظ الخطة</button>
+    </div>
+  </section>
+
+  <section class="card" id="savedCard" hidden>
+    <h2>خططي المحفوظة</h2>
+    <ul id="saved" class="saved-list"></ul>
+  </section>
+
+  <section class="card muted">
+    <h2>إيه اللي بيحصل هنا؟</h2>
+    <p>الأرقام بتتحسب على جهازك بس، مفيش أي بيانات بتطلع من المتصفح. القسط بيتوزّع بالتساوي، وآخر قسط بيستلم الفرق بالقرش عشان مجموع الأقساط يساوي المبلغ المقسّط بالظبط.</p>
+  </section>
+</main>
+
+<footer>
+  <p>تقسيط — أداة مجانية تعمل بدون إنترنت.</p>
+  <p class="src"><a href="https://github.com/barqstudio-labs/taqsit" rel="noopener">الكود المصدري (MIT)</a></p>
+</footer>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
