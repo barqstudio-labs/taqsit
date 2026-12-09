@@ -25,10 +25,10 @@ function storageKey() { return "taqsit.plans.v1"; }
       del.setAttribute("aria-label", "حذف الخطة");
       del.textContent = "✕";
       del.addEventListener("click", function () {
-        var arr = loadPlans(); arr.splice(idx, 1); savePlans(arr); renderSaved(); toast("اتحذفت الخطة");
+        var arr = loadPlans(); arr.splice(idx, 1); savePlans(arr); renderSaved(); T.toast("اتحذفت الخطة");
       });
       li.appendChild(left); li.appendChild(del);
       ul.appendChild(li);
     });
   }
-T.renderSaved=renderSaved;})();
+T.renderSaved=renderSaved;T.loadPlans=loadPlans;T.savePlans=savePlans;})();
