@@ -15,7 +15,8 @@ function render(plan) {
       tbody.appendChild(tr);
     });
     $("result").hidden = false;
-    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    var box = $("result").getBoundingClientRect();
+    window.scrollTo({ top: box.top + window.pageYOffset - 12, left: 0, behavior: "smooth" });
   }
 
   function planText(plan) {
