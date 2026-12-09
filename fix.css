@@ -1,2 +1,7 @@
 main{grid-template-columns:minmax(0,1fr)}
 .card{min-width:0}
+@media (max-width:400px){
+th:first-child,td:first-child{display:none}
+table{min-width:0;font-size:14px}
+th,td{padding:10px 8px}
+}
