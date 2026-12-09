@@ -1,8 +1,8 @@
-(function(){var T=window.TQ||(window.TQ={});var $=T.$;var money=T.money;var arDigits=T.arDigits;var monthsLabel=T.monthsLabel;var parseNumber=T.parseNumber;var parseDate=T.parseDate;var readForm=T.readForm;var buildPlan=T.buildPlan;var render=T.render;var planText=T.planText;var renderSaved=T.renderSaved;var toast=T.toast;var showError=T.showError;
+(function(){var T=window.TQ||(window.TQ={});var $=T.$;var money=T.money;var arDigits=T.arDigits;var monthsLabel=T.monthsLabel;var parseNumber=T.parseNumber;var parseDate=T.parseDate;var readForm=T.readForm;var buildPlan=T.buildPlan;var render=T.render;var planText=T.planText;var renderSaved=T.renderSaved;var toast=T.toast;var showError=T.showError;var loadPlans=T.loadPlans;var savePlans=T.savePlans;
 function boot(){
 $("calc").addEventListener("click", function () {
 var v = readForm();
-if (v.err) { showError(v.err); return; }
+if (v.err) { $("result").hidden = true; showError(v.err); return; }
 showError("");
 render(buildPlan(v.amount, v.down, v.months, v.first));
 });
@@ -30,7 +30,6 @@ savePlans(list.slice(0, 20));
 renderSaved();
 toast("اتحفظت الخطة");
 });
-/* اقتراح تاريخ اليوم كأول قسط */
 var now = new Date();
 $("first").placeholder = arDigits(now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear());
 renderSaved();
