@@ -125,3 +125,6 @@ input[type="range"] { height: 44px !important; }
     scroll-behavior: auto !important;
   }
 }
+
+/* a11y: footer link width */
+footer a, footer button { min-width: 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
