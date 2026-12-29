@@ -22,7 +22,7 @@ body{
 }
 h1,h2{margin:0; font-weight:700; letter-spacing:-.01em}
 .hero{
-  background-color:#00576f;background:linear-gradient(160deg,#00576f 0%,#00495e 55%,#00394a 100%);
+  background:linear-gradient(160deg,#00576f 0%,#00495e 55%,#00394a 100%);background-color:#00576f;
   color:#f7f3e8; padding:calc(20px + env(safe-area-inset-top,0px)) 20px 26px;
   border-bottom-left-radius:26px; border-bottom-right-radius:26px;
 }
